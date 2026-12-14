@@ -1,22 +1,38 @@
-Project Overview
-This project aims to detect duplicate question pairs in the Quora dataset. By identifying similar questions, the system can help streamline the question-answering process and improve the efficiency of information retrieval on the platform.
+# Quora Duplicate Question Detection
 
-Key Features:
-Data Exploration: Load and explore the Quora dataset to understand its structure and characteristics.
-Text Preprocessing: Implement various techniques to clean and preprocess the text data, including the removal of HTML tags and special characters.
-Feature Engineering: Extract meaningful features from the text data to improve the model’s ability to detect duplicate questions.
-Modeling: Apply machine learning models such as Random Forest and XGBoost, as well as deep learning models like LSTM and BiLSTM, to predict duplicate question pairs.
-Evaluation: Assess model performance using metrics like accuracy, precision, and recall.
-Technologies Used:
-Python: Core language for data processing and modeling.
-Pandas: For handling and manipulating data structures.
-Numpy: For numerical operations and array management.
-Seaborn & Matplotlib: For data visualization and analysis.
-BeautifulSoup: For text cleaning and preprocessing.
-How to Use:
-Load the Dataset: Begin by loading the Quora dataset using the provided code.
-Preprocess the Data: Clean and prepare the text data for modeling.
-Train the Models: Utilize the provided scripts to train and evaluate different models on the dataset.
-Analyze Results: Review the model performance metrics and visualizations to understand the results.
-Conclusion:
-This project provides a comprehensive approach to detecting duplicate questions on Quora. By combining data preprocessing, feature engineering, and advanced modeling techniques, it delivers a robust solution for improving information retrieval on the platform.
+Predicts whether two Quora questions ask the same thing, comparing classic machine learning on engineered features with an LSTM.
+
+## Results
+
+| Model | Evaluated on | Accuracy |
+| --- | --- | --- |
+| **Random Forest** | 20,000 held-out pairs | **79.95%** |
+| XGBoost | 20,000 held-out pairs | 79.62% |
+| LSTM with engineered features | validation set, final epoch | 76.08% |
+
+The tree models beat the LSTM. The LSTM overfitted, reaching 87.7% accuracy on its training data. About 63% of held-out pairs are not duplicates, so always answering "not duplicate" would score about 63%.
+
+## Approach
+
+1. **Cleaning:** strip HTML and special characters, and normalise the text.
+2. **Features:** question lengths, shared words, longest common substring and fuzzy-match scores, combined with 3,000 text-vector features.
+3. **Models:** Random Forest, XGBoost, and an LSTM that takes both question sequences plus the engineered features.
+
+## Files
+
+```
+code/ML_preprocessing_and_model_training.ipynb   features, Random Forest and XGBoost
+code/dl_preprocessing_and_model_training.ipynb   LSTM
+code/Streamlit_prediction.py                     Streamlit app for trying the model
+dataset/                                         compressed training data
+```
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+```
+
+Unzip the file in `dataset/`, then run the notebooks in `code/`. The trained models are not stored in this repo, so run the notebooks before using the Streamlit app.
+
+**Built with:** Python, pandas, scikit-learn, XGBoost, TensorFlow/Keras, Streamlit
